@@ -1,26 +1,266 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  button:enabled,
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sidebar-width: 0px;
+  color-scheme: light;
+  --background: #e6e6e4;
+  --foreground: #424242;
+  --surface: #f3f3f1;
+  --control: #fcfcfa;
+  --control-hover: #ffffff;
+  --outline: #e2e2de;
+  --outline-strong: #d0d0cb;
+  --muted: #70706c;
+  --soft-shadow: 0 4px 14px #34342e06, inset 0 1px 0 #ffffffcc;
+  --panel-shadow: 0 16px 48px #34342e0a, inset 0 1px 0 #ffffffb3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-control: var(--control);
+  --color-control-hover: var(--control-hover);
+  --color-outline: var(--outline);
+  --color-outline-strong: var(--outline-strong);
+  --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --shadow-xs: 0 2px 6px #34342e04;
+  --shadow-sm: var(--soft-shadow);
+  --shadow-panel: var(--panel-shadow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #111111;
+  --foreground: #e8e8e4;
+  --surface: #191919;
+  --control: #222221;
+  --control-hover: #2c2c2a;
+  --outline: #2a2a28;
+  --outline-strong: #41413c;
+  --muted: #aaa9a2;
+  --soft-shadow: 0 4px 14px #00000014, inset 0 1px 0 #ffffff08;
+  --panel-shadow: 0 16px 48px #00000024, inset 0 1px 0 #ffffff0a;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
+
+html[data-background^="aura-"] body { background-attachment: fixed; }
+.tick-panel { background-color: var(--surface); }
+html[data-background^="aura-"] .tick-panel {
+  background-color: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+}
+
+/* Aura: Pastel — four soft corner blobs */
+html[data-background="aura-pastel"] body {
+  background:
+    radial-gradient(60% 50% at 18% 20%, #c7b7ff55 0%, transparent 60%),
+    radial-gradient(55% 45% at 85% 18%, #ffd1a855 0%, transparent 65%),
+    radial-gradient(70% 60% at 70% 90%, #b7d8ff55 0%, transparent 65%),
+    radial-gradient(45% 40% at 20% 85%, #ffb7d055 0%, transparent 60%),
+    var(--background);
+}
+html[data-theme="dark"][data-background="aura-pastel"] body {
+  background:
+    radial-gradient(60% 50% at 18% 20%, #6b57c233 0%, transparent 60%),
+    radial-gradient(55% 45% at 85% 18%, #c2814f33 0%, transparent 65%),
+    radial-gradient(70% 60% at 70% 90%, #4e76a833 0%, transparent 65%),
+    radial-gradient(45% 40% at 20% 85%, #a85a7a33 0%, transparent 60%),
+    var(--background);
+}
+
+/* Aura: Sunset — horizon bands stacked at bottom */
+html[data-background="aura-sunset"] body {
+  background:
+    linear-gradient(180deg, transparent 0%, #ffe3b088 55%, #ffb28799 75%, #ff8ea8aa 90%, #a96ed48a 100%),
+    var(--background);
+}
+html[data-theme="dark"][data-background="aura-sunset"] body {
+  background:
+    linear-gradient(180deg, transparent 0%, #c2905033 55%, #c2593355 75%, #a43e5c66 90%, #5a3a9466 100%),
+    var(--background);
+}
+
+/* Landing: fixed sunset — always used on the marketing page,
+   independent of the user's in-app background choice. */
+.landing-aura {
+  background:
+    linear-gradient(180deg, transparent 0%, #ffe3b088 55%, #ffb28799 75%, #ff8ea8aa 90%, #a96ed48a 100%),
+    var(--background);
+}
+:root[data-theme="dark"] .landing-aura {
+  background:
+    linear-gradient(180deg, transparent 0%, #c2905033 55%, #c2593355 75%, #a43e5c66 90%, #5a3a9466 100%),
+    var(--background);
+}
+
+/* Aura: Ocean — swirling conic sweep */
+html[data-background="aura-ocean"] body {
+  background:
+    conic-gradient(from 210deg at 65% 35%, #a8e0ff66 0deg, #9bd8d855 90deg, transparent 190deg, #b4c2ff66 290deg, #a8e0ff66 360deg),
+    radial-gradient(80% 60% at 20% 90%, #7ecfa455 0%, transparent 70%),
+    var(--background);
+}
+html[data-theme="dark"][data-background="aura-ocean"] body {
+  background:
+    conic-gradient(from 210deg at 65% 35%, #2a6a9844 0deg, #2e7a7a33 90deg, transparent 190deg, #3a4b9844 290deg, #2a6a9844 360deg),
+    radial-gradient(80% 60% at 20% 90%, #2e7a5633 0%, transparent 70%),
+    var(--background);
+}
+
+/* Aura: Lavender — vertical column sweep down the center */
+html[data-background="aura-lavender"] body {
+  background:
+    radial-gradient(40% 100% at 50% 50%, #d4b8ff66 0%, transparent 70%),
+    linear-gradient(180deg, #e8c4ff33 0%, transparent 50%, #b8a0f066 100%),
+    var(--background);
+}
+html[data-theme="dark"][data-background="aura-lavender"] body {
+  background:
+    radial-gradient(40% 100% at 50% 50%, #7a5ac244 0%, transparent 70%),
+    linear-gradient(180deg, #8a5fc222 0%, transparent 50%, #5e49a833 100%),
+    var(--background);
+}
+
+/* Aura: Mint — scattered small orbs */
+html[data-background="aura-mint"] body {
+  background:
+    radial-gradient(15% 15% at 12% 18%, #b8f0d0aa 0%, transparent 70%),
+    radial-gradient(12% 12% at 88% 22%, #d0f4b8aa 0%, transparent 70%),
+    radial-gradient(14% 14% at 30% 65%, #a8e8c4aa 0%, transparent 70%),
+    radial-gradient(10% 10% at 72% 55%, #c4ecc0aa 0%, transparent 70%),
+    radial-gradient(18% 18% at 55% 90%, #b8f0d099 0%, transparent 70%),
+    radial-gradient(11% 11% at 15% 88%, #c4ecc0aa 0%, transparent 70%),
+    var(--background);
+}
+html[data-theme="dark"][data-background="aura-mint"] body {
+  background:
+    radial-gradient(15% 15% at 12% 18%, #2e8a5c55 0%, transparent 70%),
+    radial-gradient(12% 12% at 88% 22%, #4a8c3855 0%, transparent 70%),
+    radial-gradient(14% 14% at 30% 65%, #2e8a6655 0%, transparent 70%),
+    radial-gradient(10% 10% at 72% 55%, #3e8a4a55 0%, transparent 70%),
+    radial-gradient(18% 18% at 55% 90%, #2e8a5c44 0%, transparent 70%),
+    radial-gradient(11% 11% at 15% 88%, #3e8a4a55 0%, transparent 70%),
+    var(--background);
+}
+
+/* Aura: Nebula — diagonal streak across viewport */
+html[data-background="aura-nebula"] body {
+  background:
+    linear-gradient(115deg, transparent 20%, #a088e855 35%, #e8a4d466 50%, #6490e855 65%, transparent 80%),
+    radial-gradient(60% 40% at 50% 50%, #b088ff33 0%, transparent 80%),
+    var(--background);
+}
+html[data-theme="dark"][data-background="aura-nebula"] body {
+  background:
+    linear-gradient(115deg, transparent 20%, #4a3aa844 35%, #a04a8844 50%, #3a54a844 65%, transparent 80%),
+    radial-gradient(60% 40% at 50% 50%, #5e3aa833 0%, transparent 80%),
+    var(--background);
+}
+
+/* Aura: Peach — one large wash from the top */
+html[data-background="aura-peach"] body {
+  background:
+    radial-gradient(130% 80% at 50% -20%, #ffd4b8bb 0%, #ffbc98aa 25%, transparent 60%),
+    var(--background);
+}
+html[data-theme="dark"][data-background="aura-peach"] body {
+  background:
+    radial-gradient(130% 80% at 50% -20%, #a86c4855 0%, #a8543055 25%, transparent 60%),
+    var(--background);
+}
+
+/* Aura: Grid — soft lattice of crisscrossing bands */
+html[data-background="aura-grid"] body {
+  background:
+    repeating-linear-gradient(45deg, #c7b7ff33 0px, #c7b7ff33 2px, transparent 2px, transparent 90px),
+    repeating-linear-gradient(-45deg, #b7d8ff33 0px, #b7d8ff33 2px, transparent 2px, transparent 90px),
+    radial-gradient(80% 60% at 50% 50%, #ffd1a844 0%, transparent 70%),
+    var(--background);
+}
+html[data-theme="dark"][data-background="aura-grid"] body {
+  background:
+    repeating-linear-gradient(45deg, #6b57c222 0px, #6b57c222 2px, transparent 2px, transparent 90px),
+    repeating-linear-gradient(-45deg, #4e76a822 0px, #4e76a822 2px, transparent 2px, transparent 90px),
+    radial-gradient(80% 60% at 50% 50%, #c2814f33 0%, transparent 70%),
+    var(--background);
+}
+
+/* Aura: Aurora — stacked horizontal waves (northern lights) */
+html[data-background="aura-aurora"] body {
+  background:
+    radial-gradient(100% 20% at 50% 25%, #6ee7b766 0%, transparent 75%),
+    radial-gradient(100% 18% at 50% 45%, #60a5fa55 0%, transparent 70%),
+    radial-gradient(100% 22% at 50% 70%, #a78bfa55 0%, transparent 75%),
+    radial-gradient(100% 18% at 50% 90%, #f472b655 0%, transparent 70%),
+    var(--background);
+}
+html[data-theme="dark"][data-background="aura-aurora"] body {
+  background:
+    radial-gradient(100% 20% at 50% 25%, #2e8a6633 0%, transparent 75%),
+    radial-gradient(100% 18% at 50% 45%, #2e5a9833 0%, transparent 70%),
+    radial-gradient(100% 22% at 50% 70%, #5e3aa833 0%, transparent 75%),
+    radial-gradient(100% 18% at 50% 90%, #a84a7033 0%, transparent 70%),
+    var(--background);
+}
+
+@media (min-width: 48rem) {
+  :root { --sidebar-width: 15rem; }
+  :root:has([data-sidebar-collapsed="true"]) { --sidebar-width: 5rem; }
+}
+
+.task-description-editor {
+  min-height: calc(90dvh - 16rem);
+  outline: none;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.task-description-editor p { margin-block: 0 0.75rem; }
+.task-description-editor :is(h1, h2, h3) { margin-block: 1.5rem 0.75rem; font-weight: 600; line-height: 1.4; }
+.task-description-editor h1 { font-size: 1.75rem; }
+.task-description-editor h2 { font-size: 1.375rem; }
+.task-description-editor h3 { font-size: 1.125rem; }
+.task-description-editor ul { list-style: disc; padding-left: 1.5rem; }
+.task-description-editor ol { list-style: decimal; padding-left: 1.5rem; }
+.task-description-editor li > p { margin-bottom: 0.25rem; }
+.task-description-editor > :first-child { margin-top: 0; }
+
+.tick-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline-strong) transparent;
+}
+.tick-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+.tick-scroll::-webkit-scrollbar-track { background: transparent; }
+.tick-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+  transition: background-color 150ms ease;
+}
+.tick-scroll:hover::-webkit-scrollbar-thumb,
+.tick-scroll:focus-within::-webkit-scrollbar-thumb { background-color: var(--outline-strong); background-clip: padding-box; }
+.tick-scroll::-webkit-scrollbar-thumb:hover { background-color: var(--muted); background-clip: padding-box; }
+.tick-scroll::-webkit-scrollbar-corner { background: transparent; }
+
+.tick-scroll-hidden { scrollbar-width: none; }
+.tick-scroll-hidden::-webkit-scrollbar { width: 0; height: 0; }
