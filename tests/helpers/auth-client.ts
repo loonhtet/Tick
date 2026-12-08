@@ -6,6 +6,9 @@ export class AuthTestClient {
 
   constructor(readonly base: string) {
     const url = new URL(base);
+    if (url.protocol !== "https:") {
+      throw new Error("Auth integration tests require HTTPS so Secure cookies work in Safari too.");
+    }
     if (url.hostname !== "localhost" || url.port !== "3001") {
       throw new Error("Auth integration tests must use the isolated localhost:3001 test server.");
     }

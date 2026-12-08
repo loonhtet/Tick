@@ -42,7 +42,7 @@ Use the expand icon beside the composer’s plus button to create a task with de
 
 Descriptions use Tiptap JSON in an optional `todos.description` column. Apply the additive schema change with `npm run db:push`. Existing tasks start with an empty description. To roll back the app, retain this column so saved descriptions are preserved.
 
-Run `npm test` for validation and ordering tests. `npm run test:integration` targets an **isolated test-branch app at localhost:3001**, creates synthetic accounts there, and verifies the auth forms, sessions, sign-out, cross-account denial, MCP token isolation, task details, and task ordering. It refuses another origin. Set a separate `TICK_BUILD_DIR` (for example `.next/auth-test`) when running that server alongside the normal app. Delete the disposable Neon test branch after testing; do not point these tests at the main database.
+Run `npm test` for validation and ordering tests. `npm run test:integration` targets an **isolated test-branch app at https://localhost:3001**, creates synthetic accounts there, and verifies the auth forms, sessions, sign-out, cross-account denial, MCP token isolation, task details, and task ordering. It requires HTTPS and refuses another host or port, so a permissive HTTP test cookie jar cannot hide Safari's Secure-cookie restrictions. Set a separate `TICK_BUILD_DIR` (for example `.next/auth-test`) when running that server alongside the normal app. Delete the disposable Neon test branch after testing; do not point these tests at the main database.
 
 ## Auto-archive
 

@@ -13,7 +13,7 @@
     "db:auto-archive": "tsx scripts/apply-auto-archive-migration.ts",
     "db:auth": "tsx scripts/apply-auth-migration.ts",
     "test": "node --import tsx --test src/lib/*.test.ts",
-    "test:integration": "TICK_TEST_BASE_URL=http://localhost:3001 AUTH_TEST_BASE_URL=http://localhost:3001 node --import tsx --test tests/*.test.ts"
+    "test:integration": "NODE_USE_SYSTEM_CA=1 TICK_TEST_BASE_URL=https://localhost:3001 AUTH_TEST_BASE_URL=https://localhost:3001 node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

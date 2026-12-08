@@ -3,9 +3,10 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { ensureUserProfile } from "../user-profile";
+import { getNeonAuthBaseUrl } from "./config";
 
 export const auth = createNeonAuth({
-  baseUrl: process.env.NEON_AUTH_BASE_URL!,
+  baseUrl: getNeonAuthBaseUrl(process.env.NEON_AUTH_BASE_URL),
   cookies: { secret: process.env.NEON_AUTH_COOKIE_SECRET! },
 });
 
