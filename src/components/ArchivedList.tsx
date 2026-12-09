@@ -8,6 +8,7 @@ import { ArchiveIcon } from "./icons/archive";
 import { TrashIcon } from "./icons/trash";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { AnimatePresence } from "motion/react";
+import { MobileMenuButton } from "./MobileMenuContext";
 
 const TaskDetailDrawer = dynamic(() => import("./TaskDetailDrawer").then((module) => module.TaskDetailDrawer));
 
@@ -100,13 +101,16 @@ export function ArchivedList({ initialTodos }: { initialTodos: ArchivedTodo[] })
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 pt-10 pb-10 sm:px-6 sm:pt-16">
-      <header className="mb-7">
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground">Archived</h1>
-        <p className="mt-2 text-sm text-muted">
-          {todos.length === 0
-            ? "Archived tasks appear here."
-            : `${todos.length} archived ${todos.length === 1 ? "task" : "tasks"}`}
-        </p>
+      <header className="mb-7 flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground">Archived</h1>
+          <p className="mt-2 text-sm text-muted">
+            {todos.length === 0
+              ? "Archived tasks appear here."
+              : `${todos.length} archived ${todos.length === 1 ? "task" : "tasks"}`}
+          </p>
+        </div>
+        <MobileMenuButton />
       </header>
 
       {error && (

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EditorContent, useEditor, useEditorState, type JSONContent } from "@tiptap/react";
-import { Heading1, Heading2, Heading3, List, ListOrdered } from "lucide-react";
+import { Check, Heading1, Heading2, Heading3, List, ListOrdered, Plus } from "lucide-react";
 import { BottomDrawer } from "./BottomDrawer";
 import { BoldIcon } from "./icons/bold";
 import { ItalicIcon } from "./icons/italic";
@@ -168,7 +168,7 @@ function TaskDetailsEditor({ todo, initialTitle = "", projectId = null, onClose,
         </div>
       </div>
       <footer className="shrink-0 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:items-end">
           <div role="group" aria-label="Text formatting" className="flex w-fit flex-wrap gap-1 rounded-2xl border border-outline bg-control p-1.5 shadow-sm">
             {controls.map((control) => (
               <button key={control.label} type="button" title={control.label} aria-label={control.label} aria-pressed={control.active} disabled={!editor} onMouseDown={(event) => event.preventDefault()} onClick={control.run} className={`flex h-9 min-w-9 items-center justify-center rounded-xl px-2.5 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-muted ${control.active ? "bg-control text-foreground shadow-sm" : "text-muted hover:bg-control hover:text-foreground"}`}>
@@ -177,7 +177,7 @@ function TaskDetailsEditor({ todo, initialTitle = "", projectId = null, onClose,
             ))}
           </div>
           <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-3">
-          <div className="text-xs text-muted" role={error ? "alert" : "status"}>{error || (saved && !dirty ? "Changes saved" : "")}</div>
+          <div className="hidden text-xs text-muted sm:block" role={error ? "alert" : "status"}>{error || (saved && !dirty ? "Changes saved" : "")}</div>
           {confirmDiscard ? (
             <div className="flex items-center gap-2">
               <button type="button" onClick={() => setConfirmDiscard(false)} className="rounded-xl bg-control px-4 py-2.5 text-sm">Keep editing</button>
@@ -188,10 +188,22 @@ function TaskDetailsEditor({ todo, initialTitle = "", projectId = null, onClose,
               type="button"
               onClick={() => void save()}
               disabled={saving || (todo ? !dirty : false) || !title.trim()}
-              aria-label={saving ? (todo ? "Saving" : "Creating") : undefined}
-              className="inline-flex min-w-28 items-center justify-center gap-2 rounded-2xl bg-foreground px-5 py-3 text-sm font-medium text-surface transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40"
+              aria-label={!todo ? "Create" : saved && !dirty ? "Saved" : "Save"}
+              title={!todo ? "Create" : saved && !dirty ? "Saved" : "Save"}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded-2xl bg-foreground text-sm font-medium text-surface transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40 sm:h-auto sm:w-auto sm:min-w-28 sm:px-5 sm:py-3"
             >
-              {saving ? <Spinner size={16} /> : !todo ? "Create" : saved && !dirty ? "Saved" : "Save"}
+              {saving ? (
+                <Spinner size={16} />
+              ) : (
+                <>
+                  <span className="sm:hidden" aria-hidden>
+                    {!todo ? <Plus size={18} /> : <Check size={18} />}
+                  </span>
+                  <span className="hidden sm:inline">
+                    {!todo ? "Create" : saved && !dirty ? "Saved" : "Save"}
+                  </span>
+                </>
+              )}
             </button>
           )}
           </div>

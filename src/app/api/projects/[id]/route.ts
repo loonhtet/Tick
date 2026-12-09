@@ -4,7 +4,7 @@ import { z } from "zod";
 import { deleteProject, renameProject } from "@/lib/projects";
 
 const patchProjectSchema = z.object({
-  name: z.string().trim().min(1, "Project name cannot be empty").max(60),
+  name: z.string().trim().min(1, "Project name cannot be empty").max(24, "Project name must be 24 characters or fewer"),
 });
 
 function parseId(rawId: string): number | null {

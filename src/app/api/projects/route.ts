@@ -4,7 +4,7 @@ import { z } from "zod";
 import { createProject, ensureDefaultProject, listProjects } from "@/lib/projects";
 
 const createProjectSchema = z.object({
-  name: z.string().trim().min(1, "Project name is required").max(60),
+  name: z.string().trim().min(1, "Project name is required").max(24, "Project name must be 24 characters or fewer"),
 });
 
 export async function GET() {

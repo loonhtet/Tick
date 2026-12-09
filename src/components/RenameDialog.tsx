@@ -89,7 +89,7 @@ export function RenameDialog({
           aria-label={label}
           className="mt-5 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-center text-sm text-foreground outline-none transition focus:border-white/20 focus:bg-white/10"
         />
-        <div className="mt-5 flex items-center gap-2">
+        <div className="mt-5 flex flex-col-reverse items-stretch gap-2 sm:flex-row sm:items-center">
           <button
             type="button"
             onClick={onCancel}

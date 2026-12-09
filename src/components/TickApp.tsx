@@ -28,6 +28,7 @@ import { TaskListSkeleton } from "./TaskListSkeleton";
 import { Spinner } from "./Spinner";
 import { ProgressSummary } from "./ProgressSummary";
 import { IntroGlow } from "./IntroGlow";
+import { MobileMenuButton } from "./MobileMenuContext";
 import { AnimatePresence, motion, Reorder, useReducedMotion } from "motion/react";
 
 const TaskDetailDrawer = dynamic(() => import("./TaskDetailDrawer").then((module) => module.TaskDetailDrawer));
@@ -506,10 +507,65 @@ export function TickApp({ initialProjects, initialProjectId, initialTodos }: Tic
           <h1 className="text-3xl font-semibold tracking-tight text-foreground">{headerLabel}</h1>
           <ProgressSummary total={counts.all} done={counts.completed} />
         </div>
+        <MobileMenuButton />
       </header>
 
       <div className="mb-6 -mx-4 flex items-center gap-2 px-4 sm:-mx-6 sm:px-6">
-        <nav aria-label="Projects" className="relative flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto whitespace-nowrap tick-scroll-hidden">
+        {/* Mobile: native dropdown picker + options button */}
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:hidden">
+          <div className="relative min-w-0 flex-1">
+            <select
+              aria-label="Switch project"
+              value={activeProjectId ?? ""}
+              onChange={(e) => selectProject(Number(e.target.value))}
+              className="w-full appearance-none truncate rounded-full border border-outline bg-control py-2.5 pl-4 pr-9 text-sm font-medium text-foreground shadow-sm outline-none transition focus:bg-control-hover"
+            >
+              {projects.map((project) => (
+                <option key={project.id} value={project.id}>{project.name}</option>
+              ))}
+            </select>
+            <svg
+              aria-hidden
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </div>
+          {activeProjectId !== null && (() => {
+            const project = projects.find((p) => p.id === activeProjectId);
+            if (!project) return null;
+            return (
+              <button
+                type="button"
+                aria-label={`Project options for "${project.name}"`}
+                title="Project options"
+                onClick={(event) => {
+                  if (menuProjectId === project.id) {
+                    setMenuProjectId(null);
+                    setMenuAnchor(null);
+                    return;
+                  }
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  setMenuAnchor({ x: rect.left + rect.width / 2, y: rect.bottom });
+                  setMenuProjectId(project.id);
+                }}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-control hover:text-foreground"
+              >
+                <MoreHorizontal size={16} aria-hidden="true" />
+              </button>
+            );
+          })()}
+        </div>
+
+        <nav aria-label="Projects" className="relative hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto whitespace-nowrap tick-scroll-hidden sm:flex">
           {projects.map((project) => {
             const isActive = project.id === activeProjectId;
             return (
@@ -626,7 +682,7 @@ export function TickApp({ initialProjects, initialProjectId, initialTodos }: Tic
             className="shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-2.5 text-xs text-muted transition hover:bg-control/50 hover:text-foreground"
           >
             <Plus size={14} aria-hidden="true" />
-            New
+            <span className="hidden sm:inline">New</span>
           </button>
         )}
       </div>
@@ -862,6 +918,7 @@ export function TickApp({ initialProjects, initialProjectId, initialTodos }: Tic
         open={renamingProjectId !== null}
         title="Rename project"
         label="Project name"
+        maxLength={24}
         initialValue={projects.find((p) => p.id === renamingProjectId)?.name ?? ""}
         onCancel={() => setRenamingProjectId(null)}
         onConfirm={(value) => {
@@ -873,6 +930,7 @@ export function TickApp({ initialProjects, initialProjectId, initialTodos }: Tic
         open={creatingProject}
         title="New project"
         label="Project name"
+        maxLength={24}
         initialValue=""
         confirmLabel="Create"
         onCancel={() => setCreatingProject(false)}

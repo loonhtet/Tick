@@ -125,7 +125,7 @@ export function createTickMcpServer(userId: string): McpServer {
       title: "Create project",
       description: "Create a new project (max 5).",
       inputSchema: {
-        name: z.string().trim().min(1).max(60).describe("Project name"),
+        name: z.string().trim().min(1).max(24).describe("Project name (max 24 chars)"),
       },
     },
     async ({ name }) => {
@@ -150,7 +150,7 @@ export function createTickMcpServer(userId: string): McpServer {
       description: "Rename an existing project.",
       inputSchema: {
         id: z.number().int().positive().describe("Project id"),
-        name: z.string().trim().min(1).max(60).describe("New project name"),
+        name: z.string().trim().min(1).max(24).describe("New project name (max 24 chars)"),
       },
     },
     async ({ id, name }) => {

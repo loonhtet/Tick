@@ -64,7 +64,7 @@ export function ConfirmDialog({
             {message}
           </p>
         )}
-        <div className="mt-6 flex items-center gap-2">
+        <div className="mt-6 flex flex-col-reverse items-stretch gap-2 sm:flex-row sm:items-center">
           <button
             type="button"
             onClick={onCancel}
